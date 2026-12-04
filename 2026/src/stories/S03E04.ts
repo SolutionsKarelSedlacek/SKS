@@ -74,6 +74,6 @@ export const s03e04Story: StoryItem[] = [
 
 	{ text: '', image: `${publicBaseUrl}/blackscreen.webp` },
 	{ text: 'Co tu děláme?', image: `${episodeBaseUrl}/raining.webp` },
-	{ bg: true, text: 'Co tu kdokoliv z nás dělá?', image: `${episodeBaseUrl}/mconaughey.webp` },
+	{ bg: true, wholeImage: true, text: 'Co tu kdokoliv z nás dělá?', image: `${episodeBaseUrl}/mconaughey.webp` },
 	{ text: '', image: `${publicBaseUrl}/blackscreen.webp` },
 ];
