@@ -93,7 +93,7 @@ const FormPage: React.FC<FormPageProps> = ({ token, onBack = () => undefined }) 
             <div className="form-api-result">
               {formErrorLines.map((line, index) => (
                 <React.Fragment key={`${line}-${index}`}>
-                  {index === 0 ? (
+                  {index === (formErrorLines.length - 1) ? (
                     <div className="form-stars-link form-stars-link-disabled2">{line}</div>
                   ) : (
                     <p className="hero-dates">{line}</p>
