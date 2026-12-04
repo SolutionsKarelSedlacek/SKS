@@ -296,6 +296,24 @@ body {
   pointer-events: none;
 }
 
+/* Wide screens would crop important details off 4:3 frames, so show them whole on black. */
+@media (min-aspect-ratio: 3/2) {
+  .people-page .people-figure.is-whole {
+    object-fit: contain;
+    object-position: center;
+    background: #000;
+  }
+}
+
+/* Frames that must never lose their sides, also in a half-width desktop window. */
+@media (min-width: 641px) {
+  .people-page .people-figure.is-whole-width {
+    object-fit: contain;
+    object-position: center;
+    background: #000;
+  }
+}
+
 .people-hole-video {
   position: absolute;
   z-index: 1;

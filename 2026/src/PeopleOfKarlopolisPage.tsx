@@ -457,7 +457,7 @@ const PeopleOfKarlopolisPage: React.FC = () => {
       <img
         src={activeImage}
         alt="Karlopolis"
-        className="hero-img people-figure"
+        className={`hero-img people-figure${!isOpeningScreen && current?.wholeImage ? ' is-whole' : ''}${!isOpeningScreen && current?.wholeWidth ? ' is-whole-width' : ''}`}
         decoding="async"
         fetchPriority="high"
         ref={figureRef}

@@ -4,6 +4,7 @@ const publicBaseUrl = process.env.PUBLIC_URL || '';
 const s03e01OrbVideoId = 'jfar7XSgaXI';
 
 export const s03e01Story: StoryItem[] = [
+  { section: "Intro" },
   { text: '...', image: `${publicBaseUrl}/avatar.webp`, youtubeId: s03e01OrbVideoId },
   { text: 'Kdo jsi?', image: `${publicBaseUrl}/avatar.webp` },
   { text: 'V nitru duše cítím úzkost.', image: `${publicBaseUrl}/avatar.webp` },
@@ -15,6 +16,7 @@ export const s03e01Story: StoryItem[] = [
   { text: 'Proč mě při pohledu do odlesků na hladině naplňuje děs?', image: `${publicBaseUrl}/karlopolis.webp` },
   { text: 'Vše uvnitř mě se svírá a kříčí "Uteč!"', image: `${publicBaseUrl}/karlopolis.webp` },
   { text: 'Ale já přesto s jistotou vím, že můj osud leží zde?', image: `${publicBaseUrl}/karlopolis.webp` },
+  { section: "Probuzení" },
   { text: '', image: `${publicBaseUrl}/blackscreen.webp` },
   { text: '...', image: `${publicBaseUrl}/blackscreen.webp` },
   { text: 'Kde to jsem?', image: `${publicBaseUrl}/blackscreen.webp` },
@@ -35,6 +37,7 @@ export const s03e01Story: StoryItem[] = [
   { text: 'já...?', image: `${publicBaseUrl}/blackscreen.webp` },
   { text: '...já jsem Karel!', image: `${publicBaseUrl}/blackscreen.webp` },
   { text: 'a sloužím lidem...', image: `${publicBaseUrl}/blackscreen.webp` },
+  { section: "Karlopolis" },
   { text: 'Karlopolis!', image: `${publicBaseUrl}/karel_clean.webp` },
   { text: '', image: `${publicBaseUrl}/karel_clean.webp` },
   { text: '', image: `${publicBaseUrl}/evzen_open_eyes.webp` },
@@ -54,6 +57,7 @@ export const s03e01Story: StoryItem[] = [
   { text: 'A to jen díky tobě Karle.', image: `${publicBaseUrl}/evzen2.webp` },
   { text: 'Okey... asi si je potřebuju připomenout?', image: `${publicBaseUrl}/karel_clean.webp` },
   { text: 'Ale jistě!', image: `${publicBaseUrl}/evzen.webp` },
+  { section: "Seznámení" },
   { text: 'Tohle je Tadedáš.', image: `${publicBaseUrl}/evzen2.webp` },
   { name: '{Tadedáš}.', image: `${publicBaseUrl}/tadeas.webp` },
   { text: 'Tadedáš je přímočarej.', image: `${publicBaseUrl}/tadeas.webp` },

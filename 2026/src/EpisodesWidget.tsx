@@ -18,11 +18,11 @@ export const taleIssues: TaleIssue[] = [
     label: '- Stará dobrá mafie',
     description: 'Karel se vrací do světa mafie.',
   },
-  // {
-  //   id: 'S03E03',
-  //   label: '- Staré dobré pivo',
-  //   description: 'Mock episode pro budoucí story.',
-  // },
+  {
+    id: 'S03E03',
+    label: '- Staré dobré pivo',
+    description: 'Karel se vrací v myšlenkách.',
+  },
   // {
   //   id: 'S03E04',
   //   label: '- Kluk co chtěl být astronaut',
