@@ -10,8 +10,8 @@ export interface TaleIssue {
 export const taleIssues: TaleIssue[] = [
   {
     id: 'S03E01',
-    label: '- Karel poznává svořitele',
-    description: 'Karel se po ztrátě paměti snaží poznat kdo vlastně je.',
+    label: '- Karel poznává stvořitele',
+    description: 'Karel se po ztrátě paměti snaží poznat, kdo vlastně je.',
   },
   {
     id: 'S03E02',
