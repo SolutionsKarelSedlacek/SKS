@@ -53,7 +53,7 @@ const FormPage: React.FC<FormPageProps> = ({ token, onBack = () => undefined }) 
         'Toto není pozvánka.',
       ]
       : errorCode.toLowerCase() === 'not listed'
-        ? ['Ne.', 'Toto není pozvánka.']
+        ? ['Ne.', 'Toto už není pozvánka.', 'Imigrantů v Karlopolis máme už dost. Kontaktuj svého Karla.']
         : [errorCode]
     : [];
 
