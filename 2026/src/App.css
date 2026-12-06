@@ -440,7 +440,16 @@ body {
   bottom: 1.25rem;
   justify-content: flex-end;
   z-index: 3;
-  width: min(94vw, 38rem);
+  width: min(96vw, 60rem);
+  /* Names always sit in a single row so they never climb over the subtitles */
+  flex-wrap: nowrap;
+  gap: clamp(0.2rem, 0.6vw, 0.45rem);
+}
+
+.people-part-list .people-issue-link {
+  font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+  padding: 0.3rem clamp(0.4rem, 1vw, 0.75rem);
+  white-space: nowrap;
 }
 
 .people-arrow {
@@ -1044,6 +1053,7 @@ body {
   width: 100%;
   margin: 0;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .people-opening-info {

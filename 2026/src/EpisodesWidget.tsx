@@ -23,11 +23,11 @@ export const taleIssues: TaleIssue[] = [
     label: '- Staré dobré pivo',
     description: 'Karel se vrací v myšlenkách.',
   },
-  // {
-  //   id: 'S03E04',
-  //   label: '- Kluk co chtěl být astronaut',
-  //   description: 'Mock episode pro budoucí story.',
-  // },
+  {
+    id: 'S03E04',
+    label: '- Kluk co chtěl být astronaut',
+    description: 'Mock episode pro budoucí story.',
+  },
   // {
   //   id: 'S03E05',
   //   label: '- Stará ZOO',

@@ -1,17 +1,80 @@
 import { StoryItem } from './types';
 
 const publicBaseUrl = process.env.PUBLIC_URL || '';
+const episodeBaseUrl = `${publicBaseUrl}/e04`;
 const s03e05OrbVideoId = '_imAKpSBcKA';
 
 export const s03e05Story: StoryItem[] = [
+  { section: "Intro" },
   {
-    text: 'Brzy doplníme plný příběh.',
+    text: '',
     image: `${publicBaseUrl}/karel_clean.webp`,
     youtubeId: s03e05OrbVideoId,
   },
   { text: 'S03E04 - Kluk co chtěl být astronaut', image: `${publicBaseUrl}/blackscreen.webp` },
-  {
-    text: 'Tahle epizoda je ve vývoji.',
-    image: `${publicBaseUrl}/avatar_karel.webp`,
-  },
+  { text: '', image: `${episodeBaseUrl}/pidgeys.webp` },
+  { bg: true, text: 'Karlopolis. Postavili ho lidé, co snili o nebi. Ale každý sen jednou skončí, a pak přijde realita.', image: `${episodeBaseUrl}/pidgeys.webp` },
+  { bg: true, text: 'Já rád krmím holuby. Jsou čestnější než lidi: chtějí chleba a neříkají tomu láska.', image: `${episodeBaseUrl}/pidgeys.webp` },
+  { text: '', image: `${episodeBaseUrl}/pidgeys_flew.webp` },
+  { bg: true, text: 'Hluk jim nevadí. Co je vystrašilo, je ten dětský smích. Ten se v Karlopolis moc nenosí.', image: `${episodeBaseUrl}/kluk.webp` },
+  { bg: true, text: 'Tady se chodí do práce, pro chleba, pro výplatu, pro konec směny, na pohřeb. Nikdo tu nechodí jen tak. Nikdo si tu nehraje.', image: `${episodeBaseUrl}/kluk.webp` },
+  { bg: true, text: 'Nevinnost a zapomnění jsou dar, který lze najít v kreativitě. Je to dar, který tu dětem nikdo nenechá.', image: `${episodeBaseUrl}/kluk.webp` },
+  { text: '', image: `${episodeBaseUrl}/sip.webp` },
+  { bg: true, text: 'Sky is the limit. To platí dvojnásob, když si hraješ na astronauta.', image: `${episodeBaseUrl}/kluk.webp` },
+  { bg: true, text: 'Kdo by se nechtěl přiblížit k hvězdám?', image: `${episodeBaseUrl}/kluk.webp` },
+  { bg: true, text: 'Já třeba nebudu astronaut, ale mám pocit, že k nim můžu mluvit. A mám takový sebestředný pocit, že i ony chtějí mluvit se mnou.', image: `${episodeBaseUrl}/kluk.webp` },
+
+  { bg: true, text: 'Koukej to sundat a chovej se jako normální člověk. Co ti mám pořád říkat o tom pobíhání s tímhle na hlavě?', image: `${episodeBaseUrl}/stop.webp` },
+  { bg: true, text: 'Kolikrát ti to mám říkat? Tohle je akvárko. A akvárko se má používat jako akvárko. A ne jako helma na hlavu. Tak to prostě je.', image: `${episodeBaseUrl}/sundejto.webp` },
+  { bg: true, text: 'Co si lidé pomyslí, když tě uvidí s tímhle na hlavě? Že jsi blázen. A že nevíš, co se sluší a patří.', image: `${episodeBaseUrl}/jdemdomu.webp` },
+  { bg: true, text: 'Kdes to viděl, takhle tu lítat. Ukaž mi nějaké jiné dítě, co si dovolí dělat takový hluk.', image: `${episodeBaseUrl}/jdemdomu.webp` },
+
+  { section: "Kreativita dnes" },
+  { bg: true, text: 'Měl jsem pocit, že kromě toho jednoho dítěte byl jediný, kdo ještě hýřil kreativitou, svět samotný.', image: `${episodeBaseUrl}/karel_denik.webp` },
+  { bg: true, text: 'Poslední dobou mi přijde, že svět přichází s novými a novými nápady a já prostě nestíhám. Je mi z toho úzko.', image: `${episodeBaseUrl}/karel_denik.webp` },
+  { bg: true, text: 'Vemte si třeba ty pokémoní fosilie. Před pár lety se objevily a teď je tu máme všude.', image: `${episodeBaseUrl}/ticho.webp` },
+  { bg: true, text: 'Tohle nové muzeum, ve kterém je vystavují, je možná starší než novinový článek popisující jejich objev.', image: `${episodeBaseUrl}/ticho.webp` },
+  { bg: true, text: 'Když tak přemýšlím, ani si ze svého dětství nevybavuju normální pokémony. Ale byl jsem mladý a zřejmě jsem měl lepší věci na práci.', image: `${episodeBaseUrl}/muzeum.webp` },
+  { bg: true, text: 'Snad jsem si hrál, neměl jsem čas rozumět světu.', image: `${episodeBaseUrl}/muzeum.webp` },
+  { bg: true, text: 'Dnes se objevy objevují tak rychle, že jim nemám čas rozumět.', image: `${episodeBaseUrl}/muzeum.webp` },
+  { bg: true, text: 'Nedovedu si představit, že bych měl všechny tyto novinky zpochybňovat. Tak to beru tak jak to je. Jako by tomu takhle bylo vždy.', image: `${episodeBaseUrl}/karel_denik.webp` },
+  { text: '', image: `${publicBaseUrl}/blackscreen.webp` },
+
+  { section: "Lidé s posláním" },
+  { bg: true, text: 'Lidé v Karlopolis nemají sny, jen přežívají. Ale jedna jejich vlastnost se mi líbí.', image: `${episodeBaseUrl}/karel_denik.webp` },
+  { bg: true, text: 'Před lety tu spadl meteorit. V novinách otiskli opravdu děsivou fotografii, kterou pořídil jeden nešťastník. Zbyl po něm jen jeho foťák.', image: `${episodeBaseUrl}/download.webp` },
+  { bg: true, wholeImage: true, text: 'Lidé se nesnaží pochopit, co se tu stalo a proč k tomu došlo. Nehledají v tom smysl ani znamení z nebes. A mají pravdu. Bylo by to absurdní.', image: `${episodeBaseUrl}/download.webp` },
+  { bg: true, text: 'Prostě tu spadl meteorit a lidé, kteří měli sen, zemřeli.', image: `${episodeBaseUrl}/download.webp` },
+  { bg: true, wholeWidth: true, text: 'Bylo to jediné místo v Karlopolis, kde se dalo mluvit s hvězdami.', image: `${episodeBaseUrl}/memorial.webp` },
+  { bg: true, wholeWidth: true, text: 'A místo toho, aby se obnovilo a pokračovalo se ve snění, se tu teď jen prodává pikador.', image: `${episodeBaseUrl}/memorial.webp` },
+
+  { bg: true, name: '{Adam}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Antonia}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Johny}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Karin}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Radka K.}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Tom Je.}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Vivien}', image: `${episodeBaseUrl}/names.webp` },
+  { bg: true, name: '{Žabka}', image: `${episodeBaseUrl}/names.webp` },
+  { text: '', image: `${episodeBaseUrl}/names.webp` },
+
+  { bg: true, text: 'Chlapče, tihle lidé měli sen a tvrdě na něm pracovali. Ne každé přání se vyplní, ale když se vyplní, je to krásný pocit. A ty máš sen, tak na něm pracuj.', image: `${episodeBaseUrl}/takyastronauti.webp` },
+  { bg: true, text: 'Oni měli letět do vesmíru?', image: `${episodeBaseUrl}/takyastronauti.webp` },
+  { bg: true, wholeImage: true, text: 'Někteří ano. Týdny před letem na Měsíc se připravovali, ale pak navštívili Karlopolis.', image: `${episodeBaseUrl}/takyastronauti.webp` },
+  { text: '', image: `${episodeBaseUrl}/break.webp` },
+  { wholeWidth: true, text: '', image: `${episodeBaseUrl}/dite_kouri.webp` },
+  { bg: true, wholeImage: true, text: 'To se v Karlopolis stává. Realita tě umravní a ty se jí podřídíš. A pak už jen přežíváš a čekáš, až tě realita pohltí.', image: `${episodeBaseUrl}/karel_denik.webp` },
+  { bg: true, text: 'Někdy se to stává dříve, někdy později.', image: `${episodeBaseUrl}/karel_denik.webp` },
+
+  { bg: true, wholeImage: true, wholeWidth: true, text: 'Chlapče, neztratil jsi helmu? Někdo ji tu zapomněl.', image: `${episodeBaseUrl}/neni_to_tvoje.webp` },
+  { bg: true, text: 'Hodí se někomu s fantazií, to já už nejsem.', image: `${episodeBaseUrl}/vemsito.webp` },
+  { wholeWidth: true, text: '', image: `${episodeBaseUrl}/jetomarne.webp` },
+  { wholeWidth: true, bg: true, text: 'Fantazie se přeceňuje, pane.', image: `${episodeBaseUrl}/jetomarne.webp` },
+  { bg: true, text: 'Jsem na tebe hrdý, synku. Ještě trochu povyrosteš a budeš moci chodit na brigádu do továrny a konečně nám pomůžeš se starat o rodinu.', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { text: '', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { bg: true, text: 'Vtipné je, že se říká o tom jít na směnu do továrny, je jako cesta do pekla. Člověk u toho přichází o duši.', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { text: '', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { bg: true, text: 'Na pekle mi teda nepřijde nic vtipného.', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { bg: true, text: 'Ale máš ještě o co přijít, když už nemáš sny a naděje?', image: `${episodeBaseUrl}/konecnadeji.webp` },
+  { text: '', image: `${publicBaseUrl}/blackscreen.webp` },
 ];

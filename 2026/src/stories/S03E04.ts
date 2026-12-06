@@ -46,7 +46,7 @@ export const s03e04Story: StoryItem[] = [
   { section: "Turnaj" },
   { text: 'Tehdy jsem ještě sledoval pokémoní turnaje.', image: `${episodeBaseUrl}/karel_denik.webp` },
   { bg: true, wholeImage: true, text: 'A je konec, dámy a pánové.', image: `${episodeBaseUrl}/jekonec.webp` },
-  { bg: true, wholeImage: true, text: 'Pokémoní mistryní světa se pro rok 1973 stala karlopoliská rodačka...', image: `${episodeBaseUrl}/vitez.webp` },
+  { bg: true, wholeImage: true, text: 'Pokémoní mistryní světa se pro rok 1972 stala karlopoliská rodačka...', image: `${episodeBaseUrl}/vitez.webp` },
   { bg: true, name: 'Zuzka zvaná {Šošana}. V dnešním zápase neměla konkurenci a hladce si došla k obhajobě titulu.', image: `${episodeBaseUrl}/vitez.webp` },
   { bg: true, text: 'Její dnešní vítězství je o to speciálnější, že tak učinila tady doma v Karlopolis, před domácím publikem.', image: `${episodeBaseUrl}/vitez.webp` },
   { bg: true, wholeImage: true, name: 'Jejímu dnešnímu soupeři zbyly oči jen pro pláč. {Matúš Z.} je smutný. To je smutný. Radši ho nedáme ani do záběru.', image: `${episodeBaseUrl}/jekonec.webp` },
