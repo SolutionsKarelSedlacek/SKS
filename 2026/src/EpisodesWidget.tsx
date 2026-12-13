@@ -26,13 +26,13 @@ export const taleIssues: TaleIssue[] = [
   {
     id: 'S03E04',
     label: '- Kluk co chtěl být astronaut',
-    description: 'Mock episode pro budoucí story.',
+    description: 'Karel krmí holuby.',
   },
-  // {
-  //   id: 'S03E05',
-  //   label: '- Stará ZOO',
-  //   description: 'Mock episode pro budoucí story.',
-  // },
+  {
+    id: 'S03E05',
+    label: '- Stará ZOO',
+    description: 'Pravda hledá Karla.',
+  },
   // {
   //   id: 'S03E06',
   //   label: '- Rorschach',
