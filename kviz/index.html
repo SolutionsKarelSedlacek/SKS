@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karlopolis kvíz</title>
+<style>
+:root { --ink:#f3efe8; --dim:#a29c93; --red:#e23a35; --black:#080808; }
+* { box-sizing:border-box; margin:0; }
+html, body { height:100%; background:#000; color:var(--ink); font-family:Georgia,'Noto Serif','DejaVu Serif',serif; }
+#stage { position:fixed; inset:0; margin:auto; width:min(100vw,177.78vh); height:min(100vh,56.25vw);
+  container-type:size; overflow:hidden; background:var(--black); cursor:default; user-select:none; }
+.slide { position:absolute; inset:0; padding:6cqw 7cqw; display:flex; flex-direction:column; justify-content:center; }
+.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.bg.dim { opacity:.3; }
+.bg.side { left:auto; right:6cqw; width:36cqw; object-fit:contain; }
+.slide > :not(.bg):not(.orb):not(.foot) { position:relative; }
+h1 { font-size:8cqw; line-height:1; font-weight:700; text-wrap:balance; }
+.lead { font-size:2.6cqw; line-height:1.35; margin-top:2cqw; max-width:52cqw; }
+.max { font-size:2cqw; margin-top:2cqw; color:var(--dim); }
+.foot { position:absolute; left:7cqw; right:7cqw; bottom:2.6cqw; display:flex; justify-content:space-between; font-size:1.5cqw; color:var(--dim); }
+.pts { color:var(--red); font-size:2cqw; margin-bottom:1.4cqw; font-weight:700; }
+.q { font-size:4.3cqw; line-height:1.2; font-weight:700; text-wrap:balance; }
+.q.long { font-size:3.7cqw; }
+.opts { list-style:none; padding:0; margin-top:3cqw; display:grid; grid-template-columns:1fr 1fr; gap:1.6cqw 4cqw; font-size:2.7cqw; line-height:1.25; }
+.opts li { display:flex; gap:1.4cqw; }
+.opts b { color:var(--red); }
+.cols { display:grid; grid-template-columns:1fr 37cqw; gap:4cqw; align-items:center; }
+.cols img { width:100%; max-height:42cqh; object-fit:contain; justify-self:center; }
+.cols.tall img { max-height:70cqh; }
+.cols .opts { grid-template-columns:1fr; gap:.7cqw; margin-top:1.8cqw; font-size:2.1cqw; }
+.answer .q { font-size:2.8cqw; font-weight:400; color:var(--dim); }
+.answer .opts { color:var(--dim); }
+.a { font-size:5cqw; line-height:1.1; font-weight:700; margin-top:2.6cqw; text-wrap:balance; }
+.note { font-size:2.1cqw; line-height:1.4; margin-top:1.6cqw; max-width:60cqw; }
+.wait { visibility:hidden; }
+.orb { position:absolute; left:41.1cqw; top:41.2cqh; width:17.6cqw; height:31.6cqh; display:grid; place-items:center; text-align:center; }
+.orb span { font-size:9cqw; font-weight:700; line-height:1; }
+.cover h1 { position:absolute !important; left:0; right:0; top:75cqh; text-align:center; font-size:5cqw; }
+.cover .lead { position:absolute !important; left:0; right:0; top:86cqh; margin:0; max-width:none; text-align:center; font-size:2.2cqw; }
+.cover .max { position:absolute !important; left:0; right:0; top:92.5cqh; margin:0; text-align:center; font-size:1.7cqw; }
+.cover .orb span.word { font-size:3.6cqw; }
+.rules { font-size:2.7cqw; line-height:1.45; margin-top:3cqw; padding-left:3cqw; }
+.rules li { margin-bottom:1cqw; }
+#tahak { display:none; max-width:60rem; margin:0 auto; padding:2rem 1.2rem; background:#fff; color:#111; line-height:1.4; }
+#tahak h2 { margin:1.6rem 0 .5rem; } #tahak li { margin-bottom:.6rem; break-inside:avoid; } #tahak small { color:#555; }
+body.sheet { background:#fff; } body.sheet #stage { display:none; } body.sheet #tahak { display:block; }
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite"></main>
+<section id="tahak"></section>
+<script src="questions.js"></script>
+<script>
+'use strict';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const src = (n) => `img/${n}.webp`;
+const body = (n) => n === 1 ? '1 bod' : n < 5 ? `${n} body` : `${n} bodů`;
+const pts = (q) => q.pts || 1;
+const sum = (r) => r.questions.reduce((t, q) => t + pts(q), 0);
+const opts = (q) => q.opts ? `<ul class="opts">${q.opts.map((o, i) => `<li><b>${'ABCD'[i]}</b><span>${esc(o)}</span></li>`).join('')}</ul>` : '';
+const foot = (l, r) => `<div class="foot"><span>${esc(l)}</span><span>${esc(r)}</span></div>`;
+
+function cover(title, orb, lead, small, word) {
+  return `<div class="slide cover"><img class="bg" src="${src('orb')}" alt=""><div class="orb"><span class="${word ? 'word' : ''}">${esc(orb)}</span></div>
+    <h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p>${small ? `<p class="max">${esc(small)}</p>` : ''}</div>`;
+}
+function question(q, left, right) {
+  const text = `<div>${pts(q) > 1 ? `<p class="pts">${body(pts(q))}</p>` : ''}<p class="q${q.q.length > 85 ? ' long' : ''}">${esc(q.q)}</p>${opts(q)}</div>`;
+  const inner = q.qimg ? `<div class="cols tall">${text}<img src="${src(q.qimg)}" alt=""></div>` : text;
+  return `<div class="slide">${inner}${foot(left, right)}</div>`;
+}
+function answer(q, left, right, shown) {
+  const img = q.img || q.qimg, hide = shown ? '' : ' wait';
+  const text = `<div><p class="q">${esc(q.q)}</p>${opts(q)}<div class="${hide}"><p class="a">${esc(q.a)}</p>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</div></div>`;
+  // Obrázek se ukáže až s odpovědí, pokud nebyl součástí otázky.
+  const pic = img ? `<img class="${q.qimg ? '' : hide}" src="${src(img)}" alt="">` : '';
+  return `<div class="slide answer">${img ? `<div class="cols tall">${text}${pic}</div>` : text}${foot(left, right)}</div>`;
+}
+
+const slides = [], starts = [];
+const total = QUIZ.rounds.reduce((t, r) => t + sum(r), 0);
+const count = QUIZ.rounds.reduce((t, r) => t + r.questions.length, 0);
+slides.push(cover(QUIZ.title, 'Kvíz', QUIZ.subtitle, '', true));
+slides.push(`<div class="slide"><h1 style="font-size:5.4cqw">Pravidla</h1><ul class="rules">
+  <li>${QUIZ.rounds.length} kol, ${count} otázek, celkem ${body(total)}.</li>
+  <li>Otázka je za 1 bod, pokud není napsáno jinak.</li>
+  <li>Odpovědi pište na papír. Po každém kole si je projdeme.</li>
+  <li>Mobily zůstávají v kapse. Karel vás vidí.</li></ul></div>`);
+QUIZ.rounds.forEach((r, i) => {
+  const n = r.questions.length;
+  starts.push(slides.length);
+  slides.push(cover(r.name, i + 1, r.lead, `${n} otázek, ${body(sum(r))}`));
+  r.questions.forEach((q, j) => slides.push(question(q, r.name, `${j + 1} / ${n}`)));
+  const dim = r.bg === 'karel24' || r.bg === 'karlball' ? 'side' : 'dim';
+  slides.push(`<div class="slide"><img class="bg ${dim}" src="${src(r.bg)}" alt=""><h1>Tužky dolů</h1><p class="lead">Papíry vyměňte s vedlejším týmem. Jdeme na odpovědi.</p>${foot(r.name, '')}</div>`);
+  r.questions.forEach((q, j) => [false, true].forEach((s) => slides.push(answer(q, `${r.name}: odpovědi`, `${j + 1} / ${n}`, s))));
+});
+const T = QUIZ.tiebreak;
+starts.push(slides.length);
+slides.push(question(T, 'Rozstřel', 'jen při shodě bodů'));
+slides.push(answer(T, 'Rozstřel', '', true));
+slides.push(cover('Konec', 'Díky', 'Dobře jste sloužili lidem Karlopolis.', '', true));
+
+document.getElementById('tahak').innerHTML = `<h1>Tahák pro moderátora</h1>` + QUIZ.rounds.map((r) =>
+  `<h2>${esc(r.name)} (${body(sum(r))})</h2><ol>${r.questions.map((q) =>
+    `<li>${esc(q.q)}${q.opts ? ` <small>[${q.opts.map((o, i) => `${'ABCD'[i]} ${esc(o)}`).join('; ')}]</small>` : ''}<br><b>${esc(q.a)}</b>${pts(q) > 1 ? ` (${body(pts(q))})` : ''} <small>${esc(q.note || '')} Zdroj: ${esc(q.src)}</small></li>`).join('')}</ol>`).join('')
+  + `<h2>Rozstřel</h2><p>${esc(T.q)}<br><b>${esc(T.a)}</b> <small>Zdroj: ${esc(T.src)}</small></p>`;
+
+const stage = document.getElementById('stage');
+let at = 0;
+function show(n) {
+  at = Math.max(0, Math.min(slides.length - 1, n));
+  stage.innerHTML = slides[at];
+  history.replaceState(null, '', `#${at + 1}`);
+  // Přednačti další snímek, ať obrázky neproblikávají.
+  for (const m of (slides[at + 1] || '').matchAll(/src="([^"]+)"/g)) new Image().src = m[1];
+}
+function route() {
+  const h = location.hash.slice(1);
+  document.body.classList.toggle('sheet', h === 'tahak');
+  if (h !== 'tahak') show((parseInt(h, 10) || 1) - 1);
+}
+addEventListener('hashchange', route);
+addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('sheet') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) show(at + 1);
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) show(at - 1);
+  else if (e.key === 'Home') show(0);
+  else if (/^[1-9]$/.test(e.key) && starts[e.key - 1] !== undefined) show(starts[e.key - 1]);
+  else if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+stage.addEventListener('click', (e) => show(at + (e.clientX < innerWidth * 0.25 ? -1 : 1)));
+route();
+</script>
+</body>
+</html>
