@@ -1,9 +1,10 @@
-// Obsah kvízu. Upravuj jen tenhle soubor, prezentace se poskládá sama.
+// Obsah kvízu. Karlopolis kvíz, ostatní jsou v questions-*.js. Prezentace se poskládá sama.
 // q = otázka, a = odpověď, note = dovětek k odpovědi, opts = možnosti A–D,
 // img = obrázek u odpovědi, qimg = obrázek už u otázky, pts = body (výchozí 1), src = zdroj pro moderátora.
 const QUIZ = {
   title: 'Karlopolis kvíz',
   subtitle: 'Silvestr s Karlem Sedláčkem',
+  end: 'Dobře jste sloužili lidem Karlopolis.',
   rounds: [
     {
       name: 'Karlopolis', lead: '„Karlopolis se nezměnilo a nezmění.“', bg: 'ulice',

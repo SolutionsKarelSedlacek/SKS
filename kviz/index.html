@@ -26,6 +26,8 @@ h1 { font-size:8cqw; line-height:1; font-weight:700; text-wrap:balance; }
 .opts { list-style:none; padding:0; margin-top:3cqw; display:grid; grid-template-columns:1fr 1fr; gap:1.6cqw 4cqw; font-size:2.7cqw; line-height:1.25; }
 .opts li { display:flex; gap:1.4cqw; }
 .opts b { color:var(--red); }
+.opts.wordy { grid-template-columns:1fr; gap:1.4cqw; margin-top:2.4cqw; font-size:2.1cqw; }
+.wordy ~ div .a { margin-top:1.8cqw; } .wordy ~ div .note { font-size:2cqw; max-width:none; }
 .cols { display:grid; grid-template-columns:1fr 37cqw; gap:4cqw; align-items:center; }
 .cols img { width:100%; max-height:42cqh; object-fit:contain; justify-self:center; }
 .cols.tall img { max-height:70cqh; }
@@ -44,22 +46,29 @@ h1 { font-size:8cqw; line-height:1; font-weight:700; text-wrap:balance; }
 .rules { font-size:2.7cqw; line-height:1.45; margin-top:3cqw; padding-left:3cqw; }
 .rules li { margin-bottom:1cqw; }
 #tahak { display:none; max-width:60rem; margin:0 auto; padding:2rem 1.2rem; background:#fff; color:#111; line-height:1.4; }
-#tahak h2 { margin:1.6rem 0 .5rem; } #tahak li { margin-bottom:.6rem; break-inside:avoid; } #tahak small { color:#555; }
+#tahak h1 { font-size:2.2rem; } #tahak h2 { margin:1.6rem 0 .5rem; } #tahak li { margin-bottom:.6rem; break-inside:avoid; } #tahak small { color:#555; }
 body.sheet { background:#fff; } body.sheet #stage { display:none; } body.sheet #tahak { display:block; }
 </style>
 </head>
 <body>
 <main id="stage" aria-live="polite"></main>
 <section id="tahak"></section>
-<script src="questions.js"></script>
+<script>
+// Který kvíz: index.html = Karlopolis, index.html?kviz=dinotazky = questions-dinotazky.js.
+const kviz = new URLSearchParams(location.search).get('kviz');
+document.write(`<script src="${['dinotazky', 'orgotazky', 'tolkienotazky'].includes(kviz) ? `questions-${kviz}.js` : 'questions.js'}"><\/script>`);
+</script>
 <script>
 'use strict';
+document.title = QUIZ.title;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const src = (n) => `img/${n}.webp`;
 const body = (n) => n === 1 ? '1 bod' : n < 5 ? `${n} body` : `${n} bodů`;
 const pts = (q) => q.pts || 1;
 const sum = (r) => r.questions.reduce((t, q) => t + pts(q), 0);
-const opts = (q) => q.opts ? `<ul class="opts">${q.opts.map((o, i) => `<li><b>${'ABCD'[i]}</b><span>${esc(o)}</span></li>`).join('')}</ul>` : '';
+const wordy = (q) => q.opts && q.opts.join('').length > 180;
+// U dlouhých možností zůstane s odpovědí jen ta správná, všechny by se na snímek nevešly.
+const opts = (q, only) => q.opts ? `<ul class="opts${wordy(q) ? ' wordy' : ''}">${q.opts.map((o, i) => only && 'ABCD'[i] !== q.a[0] ? '' : `<li><b>${'ABCD'[i]}</b><span>${esc(o)}</span></li>`).join('')}</ul>` : '';
 const foot = (l, r) => `<div class="foot"><span>${esc(l)}</span><span>${esc(r)}</span></div>`;
 
 function cover(title, orb, lead, small, word) {
@@ -72,21 +81,22 @@ function question(q, left, right) {
   return `<div class="slide">${inner}${foot(left, right)}</div>`;
 }
 function answer(q, left, right, shown) {
+  if (wordy(q) && !shown) return question(q, left, right);
   const img = q.img || q.qimg, hide = shown ? '' : ' wait';
-  const text = `<div><p class="q">${esc(q.q)}</p>${opts(q)}<div class="${hide}"><p class="a">${esc(q.a)}</p>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</div></div>`;
+  const text = `<div><p class="q">${esc(q.q)}</p>${opts(q, wordy(q))}<div class="${hide}"><p class="a">${esc(q.a)}</p>${q.note ? `<p class="note">${esc(q.note)}</p>` : ''}</div></div>`;
   // Obrázek se ukáže až s odpovědí, pokud nebyl součástí otázky.
   const pic = img ? `<img class="${q.qimg ? '' : hide}" src="${src(img)}" alt="">` : '';
   return `<div class="slide answer">${img ? `<div class="cols tall">${text}${pic}</div>` : text}${foot(left, right)}</div>`;
 }
 
-const slides = [], starts = [];
+const slides = [], starts = [], R = QUIZ.rounds.length;
 const total = QUIZ.rounds.reduce((t, r) => t + sum(r), 0);
 const count = QUIZ.rounds.reduce((t, r) => t + r.questions.length, 0);
 slides.push(cover(QUIZ.title, 'Kvíz', QUIZ.subtitle, '', true));
 slides.push(`<div class="slide"><h1 style="font-size:5.4cqw">Pravidla</h1><ul class="rules">
-  <li>${QUIZ.rounds.length} kol, ${count} otázek, celkem ${body(total)}.</li>
+  <li>${R} ${R === 1 ? 'kolo' : R < 5 ? 'kola' : 'kol'}, ${count} otázek, celkem ${body(total)}.</li>
   <li>Otázka je za 1 bod, pokud není napsáno jinak.</li>
-  <li>Odpovědi pište na papír. Po každém kole si je projdeme.</li>
+  <li>Odpovědi pište na papír. ${R === 1 ? 'Na konci' : 'Po každém kole'} si je projdeme.</li>
   <li>Mobily zůstávají v kapse. Karel vás vidí.</li></ul></div>`);
 QUIZ.rounds.forEach((r, i) => {
   const n = r.questions.length;
@@ -98,15 +108,17 @@ QUIZ.rounds.forEach((r, i) => {
   r.questions.forEach((q, j) => [false, true].forEach((s) => slides.push(answer(q, `${r.name}: odpovědi`, `${j + 1} / ${n}`, s))));
 });
 const T = QUIZ.tiebreak;
-starts.push(slides.length);
-slides.push(question(T, 'Rozstřel', 'jen při shodě bodů'));
-slides.push(answer(T, 'Rozstřel', '', true));
-slides.push(cover('Konec', 'Díky', 'Dobře jste sloužili lidem Karlopolis.', '', true));
+if (T) {
+  starts.push(slides.length);
+  slides.push(question(T, 'Rozstřel', 'jen při shodě bodů'));
+  slides.push(answer(T, 'Rozstřel', '', true));
+}
+slides.push(cover('Konec', 'Díky', QUIZ.end, '', true));
 
-document.getElementById('tahak').innerHTML = `<h1>Tahák pro moderátora</h1>` + QUIZ.rounds.map((r) =>
+document.getElementById('tahak').innerHTML = `<h1>Tahák pro moderátora: ${esc(QUIZ.title)}</h1>` + QUIZ.rounds.map((r) =>
   `<h2>${esc(r.name)} (${body(sum(r))})</h2><ol>${r.questions.map((q) =>
     `<li>${esc(q.q)}${q.opts ? ` <small>[${q.opts.map((o, i) => `${'ABCD'[i]} ${esc(o)}`).join('; ')}]</small>` : ''}<br><b>${esc(q.a)}</b>${pts(q) > 1 ? ` (${body(pts(q))})` : ''} <small>${esc(q.note || '')} Zdroj: ${esc(q.src)}</small></li>`).join('')}</ol>`).join('')
-  + `<h2>Rozstřel</h2><p>${esc(T.q)}<br><b>${esc(T.a)}</b> <small>Zdroj: ${esc(T.src)}</small></p>`;
+  + (T ? `<h2>Rozstřel</h2><p>${esc(T.q)}<br><b>${esc(T.a)}</b> <small>Zdroj: ${esc(T.src)}</small></p>` : '');
 
 const stage = document.getElementById('stage');
 let at = 0;
