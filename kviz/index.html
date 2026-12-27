@@ -56,7 +56,7 @@ body.sheet { background:#fff; } body.sheet #stage { display:none; } body.sheet #
 <script>
 // Který kvíz: index.html = Karlopolis, index.html?kviz=dinotazky = questions-dinotazky.js.
 const kviz = new URLSearchParams(location.search).get('kviz');
-document.write(`<script src="${['dinotazky', 'orgotazky', 'tolkienotazky'].includes(kviz) ? `questions-${kviz}.js` : 'questions.js'}"><\/script>`);
+document.write(`<script src="${['dinotazky', 'orgotazky', 'tolkienotazky', 'klub27'].includes(kviz) ? `questions-${kviz}.js` : 'questions.js'}"><\/script>`);
 </script>
 <script>
 'use strict';
@@ -101,7 +101,7 @@ slides.push(`<div class="slide"><h1 style="font-size:5.4cqw">Pravidla</h1><ul cl
 QUIZ.rounds.forEach((r, i) => {
   const n = r.questions.length;
   starts.push(slides.length);
-  slides.push(cover(r.name, i + 1, r.lead, `${n} otázek, ${body(sum(r))}`));
+  slides.push(cover(r.name, i + 1, r.lead, `${n} ${n > 1 && n < 5 ? 'otázky' : 'otázek'}, ${body(sum(r))}`));
   r.questions.forEach((q, j) => slides.push(question(q, r.name, `${j + 1} / ${n}`)));
   const dim = r.bg === 'karel24' || r.bg === 'karlball' ? 'side' : 'dim';
   slides.push(`<div class="slide"><img class="bg ${dim}" src="${src(r.bg)}" alt=""><h1>Tužky dolů</h1><p class="lead">Papíry vyměňte s vedlejším týmem. Jdeme na odpovědi.</p>${foot(r.name, '')}</div>`);
@@ -117,7 +117,7 @@ slides.push(cover('Konec', 'Díky', QUIZ.end, '', true));
 
 document.getElementById('tahak').innerHTML = `<h1>Tahák pro moderátora: ${esc(QUIZ.title)}</h1>` + QUIZ.rounds.map((r) =>
   `<h2>${esc(r.name)} (${body(sum(r))})</h2><ol>${r.questions.map((q) =>
-    `<li>${esc(q.q)}${q.opts ? ` <small>[${q.opts.map((o, i) => `${'ABCD'[i]} ${esc(o)}`).join('; ')}]</small>` : ''}<br><b>${esc(q.a)}</b>${pts(q) > 1 ? ` (${body(pts(q))})` : ''} <small>${esc(q.note || '')} Zdroj: ${esc(q.src)}</small></li>`).join('')}</ol>`).join('')
+    `<li>${esc(q.q)}${q.opts ? ` <small>[${q.opts.map((o, i) => `${'ABCD'[i]} ${esc(o)}`).join('; ')}]</small>` : ''}${q.say ? `<br><i>Přečti: ${esc(q.say)}</i>` : ''}<br><b>${esc(q.a)}</b>${pts(q) > 1 ? ` (${body(pts(q))})` : ''} <small>${esc(q.note || '')} Zdroj: ${esc(q.src)}</small></li>`).join('')}</ol>`).join('')
   + (T ? `<h2>Rozstřel</h2><p>${esc(T.q)}<br><b>${esc(T.a)}</b> <small>Zdroj: ${esc(T.src)}</small></p>` : '');
 
 const stage = document.getElementById('stage');

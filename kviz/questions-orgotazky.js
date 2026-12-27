@@ -8,12 +8,12 @@ const QUIZ = {
     {
       name: 'Orgotázky', lead: 'Jak dobře znáte svoje orgy?', bg: 'orb',
       questions: [
-        { q: 'Který org bydlel na kolejích 17. listopadu 4 měsíce s hromádkou cukru?', a: 'Fak', src: 'orgoveotazky.txt, č. 1' },
-        { q: 'Na kolika soustředěních KSP byl Ondra jako kuchař?', a: '6', src: 'orgoveotazky.txt, č. 2' },
-        { q: 'Jaký předmět související s hromadnou dopravou sháněl Tadeáš 2 roky na Sbazaru?', a: 'Plech z metra', src: 'orgoveotazky.txt, č. 3' },
-        { q: 'Co zabírá nejvíc místa v Evženově sklepě?', a: 'Pivní loď', src: 'orgoveotazky.txt, č. 5' },
-        { q: 'Který sport z trojice plavání, cyklistika a badminton Dalibor provozoval na SKS 25?', a: 'Cyklistiku', src: 'orgoveotazky.txt, č. 6' },
-        { q: 'Kolik členů orgtýmu jsou leváci? A bod navíc za každého, koho určíte jménem.', pts: 5, a: '4', note: 'Dalibor, Evžen, Tadeáš a Ondra. 1 bod za počet a 1 za každé jméno.', src: 'orgoveotazky.txt, č. 7' },
+        { q: 'Který org bydlel na kolejích 17. listopadu 4 měsíce s hromádkou cukru?', a: 'Fak', img: 'org_cukr', src: 'orgoveotazky.txt, č. 1' },
+        { q: 'Na kolika soustředěních KSP byl Ondra jako kuchař?', a: '6', img: 'org_kuchar', src: 'orgoveotazky.txt, č. 2' },
+        { q: 'Jaké plyšové bájné zvířátko Tadeáš zachraňoval ze 188 km vzdáleného lesa?', a: 'Jednorožce', img: 'org_jednorozec', src: 'Tadeáš, 27. 12. 2026 (místo č. 3 v orgoveotazky.txt)' },
+        { q: 'Co zabírá nejvíc místa v Evženově sklepě?', a: 'Pivní loď', img: 'org_lod', src: 'orgoveotazky.txt, č. 5' },
+        { q: 'Který sport z trojice plavání, cyklistika a badminton Dalibor provozoval na SKS 25?', a: 'Cyklistiku', img: 'org_kolo', src: 'orgoveotazky.txt, č. 6' },
+        { q: 'Kolik členů orgtýmu jsou leváci? A bod navíc za každého, koho určíte jménem.', pts: 5, a: '4', note: 'Dalibor, Evžen, Tadeáš a Ondra. 1 bod za počet a 1 za každé jméno.', img: 'org_levaci', src: 'orgoveotazky.txt, č. 7' },
       ],
     },
   ],
